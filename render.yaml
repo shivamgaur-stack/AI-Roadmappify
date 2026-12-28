@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ai-roadmappify
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix FRONTEND --include=dev && npm run build --prefix FRONTEND && npm ci --prefix BACKEND
+    startCommand: npm start --prefix BACKEND
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MONGODB_URI
+        sync: false
